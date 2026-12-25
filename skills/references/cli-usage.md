@@ -104,6 +104,18 @@ $HOME/.uupt-open-cli/uupt-open-cli create --price-token="TOKEN_FROM_PRICE" --rec
 $HOME/.uupt-open-cli/uupt-open-cli detail --order-code="UU123456789"
 ```
 
+### 查询订单列表
+```bash
+# 首次查询
+$HOME/.uupt-open-cli/uupt-open-cli list --page-index=1
+
+# 按收件人电话搜索
+$HOME/.uupt-open-cli/uupt-open-cli list --page-index=1 --select-type=1 --select-note="13800138000"
+
+# 继续翻页（参数取上次响应字段）
+$HOME/.uupt-open-cli/uupt-open-cli list --page-index="2" --select-type="1" --select-note="13800138000" --query-year="2026" --year-page-index="2"
+```
+
 ### 取消订单
 ```bash
 $HOME/.uupt-open-cli/uupt-open-cli cancel --order-code="UU123456789" --reason="不需要了"
@@ -185,6 +197,17 @@ $HOME/.uupt-open-cli/uupt-open-cli uninstall --force
 | 参数 | 必填 | 说明 |
 |------|------|------|
 | --order-code | 是 | 订单编号 |
+
+### list
+| 参数 | 必填 | 说明 |
+|------|------|------|
+| --page-index | 是 | 累计页码，首次查询传1，翻页传上次返回的nextPageIndex，跨年不重置 |
+| --select-type | 否 | 搜索类型：1=收件人电话，4=收货地址 |
+| --select-note | 否 | 类型1传收件人完整电话号码或连续数字片段，类型4传收货地址 |
+| --query-year | 否 | 首次查询省略，翻页时传上次返回的nextQueryYear，与--year-page-index成对传递 |
+| --year-page-index | 否 | 首次查询省略，翻页时传上次返回的nextYearPageIndex，与--query-year成对传递 |
+
+输出为 API 原始 JSON，`body` 中额外包含 `displayTitle`、`displayTable`、`pageHint` 及中文字段的 `orderList`，按 `skills/SKILL.md` 场景七展示。
 
 ### cancel
 | 参数 | 必填 | 说明 |

@@ -33,6 +33,7 @@ var RootCmd = &cobra.Command{
 			fmt.Println("  price        订单询价")
 			fmt.Println("  create       创建订单")
 			fmt.Println("  detail       查询订单详情")
+			fmt.Println("  list         查询订单列表")
 			fmt.Println("  cancel       取消订单")
 			fmt.Println("  track        跑男实时追踪")
 			fmt.Println("  coupon       领取优惠券")

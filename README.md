@@ -9,6 +9,7 @@ UU跑腿开放平台 CLI 工具 —— 为 AI 智能体提供同城即时配送�
 - **price** — 订单询价
 - **create** — 创建订单
 - **detail** — 查询订单详情
+- **list** — 查询订单列表（按收件人电话/收货地址搜索、按自然年跨年翻页）
 - **cancel** — 取消订单
 - **track** — 跑男实时追踪
 - **coupon** — 领取优惠券
@@ -41,31 +42,31 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $env:TEMP\uupt-install.ps1
 
 ```bash
 # Apple Silicon (M1/M2/M3)
-curl -LO https://github.com/uupt-mcp/uupt-open-cli/releases/latest/download/uupt-open-cli-1.1.0-macos-arm64.tar.gz
-tar -xzf uupt-open-cli-1.1.0-macos-arm64.tar.gz
+curl -LO https://github.com/uupt-mcp/uupt-open-cli/releases/latest/download/uupt-open-cli-1.2.0-macos-arm64.tar.gz
+tar -xzf uupt-open-cli-1.2.0-macos-arm64.tar.gz
 
 # Intel
-curl -LO https://github.com/uupt-mcp/uupt-open-cli/releases/latest/download/uupt-open-cli-1.1.0-macos-amd64.tar.gz
-tar -xzf uupt-open-cli-1.1.0-macos-amd64.tar.gz
+curl -LO https://github.com/uupt-mcp/uupt-open-cli/releases/latest/download/uupt-open-cli-1.2.0-macos-amd64.tar.gz
+tar -xzf uupt-open-cli-1.2.0-macos-amd64.tar.gz
 ```
 
 #### Linux
 
 ```bash
 # ARM64
-curl -LO https://github.com/uupt-mcp/uupt-open-cli/releases/latest/download/uupt-open-cli-1.1.0-linux-arm64.tar.gz
-tar -xzf uupt-open-cli-1.1.0-linux-arm64.tar.gz
+curl -LO https://github.com/uupt-mcp/uupt-open-cli/releases/latest/download/uupt-open-cli-1.2.0-linux-arm64.tar.gz
+tar -xzf uupt-open-cli-1.2.0-linux-arm64.tar.gz
 
 # AMD64
-curl -LO https://github.com/uupt-mcp/uupt-open-cli/releases/latest/download/uupt-open-cli-1.1.0-linux-amd64.tar.gz
-tar -xzf uupt-open-cli-1.1.0-linux-amd64.tar.gz
+curl -LO https://github.com/uupt-mcp/uupt-open-cli/releases/latest/download/uupt-open-cli-1.2.0-linux-amd64.tar.gz
+tar -xzf uupt-open-cli-1.2.0-linux-amd64.tar.gz
 ```
 
 #### Windows
 
-下载 [uupt-open-cli-1.1.0-windows-amd64.zip](https://github.com/uupt-mcp/uupt-open-cli/releases/latest/download/uupt-open-cli-1.1.0-windows-amd64.zip) 并解压。
+下载 [uupt-open-cli-1.2.0-windows-amd64.zip](https://github.com/uupt-mcp/uupt-open-cli/releases/latest/download/uupt-open-cli-1.2.0-windows-amd64.zip) 并解压。
 
-> **注意：** 请将上述链接中的 `1.1.0` 替换为 [Releases 页面](https://github.com/uupt-mcp/uupt-open-cli/releases) 中的最新版本号。
+> **注意：** 请将上述链接中的 `1.2.0` 替换为 [Releases 页面](https://github.com/uupt-mcp/uupt-open-cli/releases) 中的最新版本号。
 
 解压后，将二进制文件移动到安装目录并配置 PATH：
 
@@ -126,6 +127,10 @@ uupt-open-cli create --price-token="xxx" --receiver-phone="13800138000" --note="
 
 # 查询订单
 uupt-open-cli detail --order-code="UU123456789"
+
+# 查询订单列表
+uupt-open-cli list --page-index=1
+uupt-open-cli list --page-index=1 --select-type=1 --select-note="13800138000"
 
 # 取消订单
 uupt-open-cli cancel --order-code="UU123456789" --reason="不需要了"
@@ -190,7 +195,7 @@ irm https://raw.githubusercontent.com/uupt-mcp/uupt-open-cli/main/scripts/instal
 UUPT_SKILLS_ROOT=$HOME curl -fsSL https://raw.githubusercontent.com/uupt-mcp/uupt-open-cli/main/scripts/install-skills.sh | sh
 
 # 指定版本
-UUPT_SKILLS_VERSION=v1.1.0 curl -fsSL https://raw.githubusercontent.com/uupt-mcp/uupt-open-cli/main/scripts/install-skills.sh | sh
+UUPT_SKILLS_VERSION=v1.2.0 curl -fsSL https://raw.githubusercontent.com/uupt-mcp/uupt-open-cli/main/scripts/install-skills.sh | sh
 ```
 
 ### Skill 内容

@@ -70,3 +70,25 @@ func CancelOrder(cfg *config.Config, orderCode string, reason string) (map[strin
 
 	return AuthorizedRequest(cfg, "/openapi/v3/order/cancelOrder", bizParams)
 }
+
+// OrderList 查询当前授权用户的订单列表
+// selectType: 1=收件人电话，4=收货地址；queryYear/yearPageIndex 为跨年翻页参数
+func OrderList(cfg *config.Config, pageIndex int, selectType int, selectNote string, queryYear int, yearPageIndex int) (map[string]interface{}, error) {
+	bizParams := map[string]interface{}{
+		"pageIndex": pageIndex,
+	}
+	if selectType > 0 {
+		bizParams["selectType"] = selectType
+	}
+	if selectNote != "" {
+		bizParams["selectNote"] = selectNote
+	}
+	if queryYear > 0 {
+		bizParams["queryYear"] = queryYear
+	}
+	if yearPageIndex > 0 {
+		bizParams["yearPageIndex"] = yearPageIndex
+	}
+
+	return AuthorizedRequest(cfg, "/openapiext/v3/mcp/orderList", bizParams)
+}

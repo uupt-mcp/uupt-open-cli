@@ -6,7 +6,7 @@
 - HTTP POST
 - Content-Type: application/json
 - Header: X-App-Id
-- 基址：`https://api-open.uupt.com`（业务接口路径前缀 `/openapi/v3/`，领券接口前缀 `/openapiext/v3/`，均写全在接口路径中）
+- 基址：`https://api-open.uupt.com`（业务接口路径前缀 `/openapi/v3/`，领券及订单列表接口前缀 `/openapiext/v3/`，均写全在接口路径中）
 
 ### 签名算法
 1. 将业务参数序列化为紧凑JSON（中文原字符，无多余空格）
@@ -208,6 +208,34 @@
 | body.thursdayJoinAble | 是否可参与淡定星期四活动 |
 
 **CLI 额外输出**（命令 `coupon`）：`[COUPON_RESULT]` 标记，后跟 `NEWLY_CLAIMED=`、`COUPON_COUNT=`；`thursdayJoinAble=true` 时额外输出 `THURSDAY_JOIN_ABLE=true`、`THURSDAY_QRCODE_URL=`（活动太阳码远程图片链接）和 `THURSDAY_QRCODE_FILE=`（本地图片路径，图片随二进制内嵌，始终可用）。
+
+---
+
+## orderList 查询订单列表
+
+**路径**：`/openapiext/v3/mcp/orderList`
+
+查询当前授权用户的订单列表。历史订单按自然年查询，每页 20 条，年内末页可能不足 20 条；当年首页另含待支付、进行中和今日未支付取消单，可能超过 20 条，也可能有上年创建的在途订单。
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| pageIndex | int | 是 | 累计页码，首次查询传1，翻页传上次返回的nextPageIndex，跨年不重置 |
+| selectType | int | 否 | 搜索类型：1=收件人电话，4=收货地址 |
+| selectNote | string | 否 | 类型1传收件人完整电话号码或连续数字片段，类型4传收货地址 |
+| queryYear | int | 否 | 首次查询省略，翻页时传上次返回的nextQueryYear，与yearPageIndex成对传递 |
+| yearPageIndex | int | 否 | 首次查询省略，翻页时传上次返回的nextYearPageIndex，与queryYear成对传递 |
+
+**响应关键字段**：
+
+| 字段 | 说明 |
+|------|------|
+| body.queryYear / body.yearPageIndex | 当前查询年份 / 年内页码 |
+| body.hasMore / body.willCrossYear / body.pageLimitReached | 是否可尝试翻页 / 下次是否尝试查询往年 / 是否达到翻页上限 |
+| body.nextPageIndex / body.nextQueryYear / body.nextYearPageIndex | 下次翻页参数，分别传给 pageIndex / queryYear / yearPageIndex |
+| body.orderList | 订单列表（CLI 已转为中文字段：订单编号、订单类型、订单状态、支付金额、物品类型、配送距离、寄件人、寄件人电话、取件地址、收件人、收件人电话、收件地址、预约类型、预约时间、创建时间、支付时间；仅已完成含完成时间） |
+| body.displayTitle | 展示标题（如 `查询年份 2026 年 · 第 1 页 · 本页 20 单`） |
+| body.displayTable | 中文 Markdown 表格 |
+| body.pageHint | 空列表、翻页上限、跨年或继续翻页提示 |
 
 ---
 
