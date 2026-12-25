@@ -17,6 +17,7 @@ import (
 const thursdayQrcodeURL = "https://otherfiles.uupt.com/skills/thursday-qrcode.jpg"
 
 // 淡定星期四活动太阳码图片（随二进制内嵌分发，与 skill 仓库 assets 保持同步）
+//
 //go:embed assets/thursday-qrcode.jpg
 var thursdayQrcodeData []byte
 
